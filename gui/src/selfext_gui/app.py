@@ -36,7 +36,7 @@ class DragDropLabel(QLabel):
     def local_file(event):
         for url in event.mimeData().urls():
             if url.isLocalFile() and Path(url.toLocalFile()).is_file():
-                return url.toLocalFile()
+                return str(Path(url.toLocalFile()))
         return None
 
     def dragEnterEvent(self, event: QDragEnterEvent):
